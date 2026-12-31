@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sound Recorder, Old School Survivors</title><meta name="theme-color" content="#221b14"><style>
+@font-face{font-family:rsp;src:url(p12.woff2)}@font-face{font-family:rsb;src:url(b12.woff2)}@font-face{font-family:rsq;src:url(q8.woff2)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:#221b14}body{margin:0;color:#ff981f;font:16px/20px rsp,monospace;text-shadow:1px 1px 0 #000;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0;font-weight:400}h1{font:32px/32px rsq;color:#ffcf3f}h2{font:32px/34px rsb;color:#ffff00}h3{font:16px/20px rsb;color:#ffff00}p,.dim{color:#cfc3ae}a{color:#ffcf3f}
+button,select,.file{font:inherit;color:#ff981f;text-shadow:inherit;background:#544a3c;border:2px solid;border-color:#7d705c #2a231a #2a231a #7d705c;border-radius:0;padding:10px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}button:hover,.file:hover{background:#64584a;color:#fff}button:disabled{opacity:.45;cursor:default}button.on,button[aria-pressed=true]{background:#6d2417;border-color:#2c100a #a1523b #a1523b #2c100a;color:#ffff00}
+:focus-visible,.file:focus-within{outline:2px solid #ffff00;outline-offset:1px}.file input{position:absolute;opacity:0;width:1px;height:1px}
+.stone{background:#494034;border:2px solid;border-color:#6f6452 #211b14 #211b14 #6f6452;outline:1px solid #000;padding:14px}
+header{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;padding:12px 16px;background:#17120d;border-bottom:2px solid #6f6452}header h1{margin-right:auto}
+main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:14px;max-width:1240px;margin:0 auto;padding:14px 16px}
+#list{align-self:start;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding:10px}#list h3{margin:14px 4px 5px}#list h3:first-of-type{margin-top:6px}#list button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:3px;padding:8px 10px;min-height:40px}#list button span{flex:1}#list button i{font-style:normal;color:#5fd04a}#list button i.wait{color:#cfc3ae}#list input{width:100%;font:inherit;color:#fff;background:#1d1712;border:2px solid #211b14;padding:9px 10px;min-height:44px}#list input::placeholder{color:#a89a82}
+#edit{display:grid;gap:14px;align-content:start;min-width:0}.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.head>div{flex:1;min-width:200px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#rec{font:32px/32px rsb;color:#fff;background:#8c1111;border-color:#c0483a #3c0707 #3c0707 #c0483a;padding:14px 28px}#rec:hover{background:#a31a1a}#rec.live{background:#17120d;color:#ff6a50}
+canvas{display:block;width:100%;background:#1d1712;border:2px solid #211b14}#raw{height:130px;touch-action:none;cursor:ew-resize;margin-top:12px}#out{height:90px;margin-bottom:12px}
+#presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;margin-top:10px}#presets button{padding:8px}
+#knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px 28px;margin-top:12px}.k{display:grid;grid-template-columns:104px minmax(0,1fr) 58px;gap:10px;align-items:center;min-height:36px;color:#fff}.k output{text-align:right;color:#ffff00}
+input[type=range]{width:100%;height:32px;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:8px;background:#1d1712;border:1px solid #000}input[type=range]::-moz-range-track{height:8px;background:#1d1712;border:1px solid #000}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:26px;margin-top:-10px;background:#c9a94a;border:2px solid;border-color:#fff2b0 #6e5f42 #6e5f42 #fff2b0}input[type=range]::-moz-range-thumb{width:14px;height:24px;border-radius:0;background:#c9a94a;border:2px solid;border-color:#fff2b0 #6e5f42 #6e5f42 #fff2b0}
+#use{font:16px/20px rsb;color:#ffff00;background:#2f5d1c;border-color:#5b9440 #16300c #16300c #5b9440;padding:12px 20px}#use:hover{background:#3a7223}#use:disabled{background:#544a3c}
+#msg{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;text-align:center;color:#fff;background:#17120d;border-top:2px solid #6f6452}#msg:empty{display:none}#msg.bad{color:#ff8f78}.load{background:repeating-linear-gradient(90deg,#2a231a 0 40px,#332a20 40px 80px)!important}
+details summary{cursor:pointer;min-height:32px;color:#ffff00;font:16px/32px rsb}footer{max-width:1240px;margin:0 auto;padding:6px 16px 80px;color:#cfc3ae}footer p{max-width:75ch;margin:4px 0 12px}
+#back{display:none}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr);padding:10px}#list{position:static;max-height:none}body.one #list{display:none}body:not(.one) #edit{display:none}#back{display:block}header{padding:10px}#rec{width:100%}#use{flex:1 1 100%}.stone{padding:12px}}
+@media(prefers-reduced-motion:no-preference){#rec.live{animation:p 1s steps(2) infinite}@keyframes p{50%{color:#fff}}}
+</style></head><body>
+<header><h1>Sound Recorder</h1><button id="save">Save sound pack</button><label class="file">Open sound pack<input id="open" type="file" accept=".zip,application/zip"></label><a href="../">Back to the game</a></header>
+<main>
+<nav id="list" class="stone" aria-label="Sounds in the game"><input id="find" type="search" placeholder="Search a sound" aria-label="Search a sound"><div id="slots"></div></nav>
+<div id="edit">
+ <section class="stone head"><button id="back">All sounds</button><div><h2 id="name"></h2><p id="what"></p></div><button id="orig">Hear the game's sound</button></section>
+ <section class="stone"><div class="row"><button id="rec">Record</button><label class="file">Use an audio file<input id="file" type="file" accept="audio/*"></label><button id="none">Start without a recording</button></div>
+  <canvas id="raw" aria-label="Your recording"></canvas>
+  <div id="cut"><div class="k"><label for="ca">Start</label><input id="ca" type="range" min="0" max="1000"><output id="cao"></output></div><div class="k"><label for="cb">End</label><input id="cb" type="range" min="0" max="1000"><output id="cbo"></output></div><div class="row"><button id="auto">Cut off the silence</button><button id="playraw">Play the recording</button></div></div>
+ </section>
+ <section class="stone"><h3>Pick an effect</h3><div id="presets"></div></section>
+ <section class="stone"><h3>Result</h3><canvas id="out" aria-label="The finished sound"></canvas>
+  <div class="row"><button id="play">Play</button><button id="use">Put it in the game</button><button id="wav">Download</button><button id="drop">Remove from the game</button></div>
+  <div class="k" style="margin-top:8px"><label for="vol">Volume in game</label><input id="vol" type="range" min="10" max="200" step="5"><output id="volo"></output></div>
+  </section>
+ <section class="stone"><details id="fine" open><summary>Adjust it yourself</summary><div class="row"><label for="layer">Extra layer</label><select id="layer"></select><button id="rev" aria-pressed="false">Backwards</button><button id="loop" aria-pressed="true">Play after every change</button></div><div id="knobs"></div></details></section>
+</div></main>
+<p id="msg" role="status"></p>
+<footer><details><summary>How do my sounds get into the game?</summary><p>"Put it in the game" stores the sound in this browser. The game on this same address uses it straight away, also in a tab that is already open. To use your sounds on another device, press "Save sound pack" and open that file there. To give them to everyone who plays, send that file to whoever updates the game.</p></details>
+<details><summary>Privacy</summary><p>The microphone is only on while you record. Recordings and settings stay in this browser and are not sent anywhere. Clearing the browser's data for this site also deletes them, so save a sound pack now and then.</p></details>
+<details><summary>Terms</summary><p>This is a free fan project for personal use, made as is and without any guarantee. Only use recordings that you made yourself or are allowed to use.</p></details></footer>
+<script src="fx.js"></script><script src="slots.js"></script><script src="studio.js"></script></body></html>
