@@ -166,3 +166,12 @@ Random event lines are recordings: change a line in game.js or data.js, then als
 - `elite.js`: `director` hands each normal spawn to `EL.make`, which turns a few into semi-elites (2 to 4 alive, 5 to 9 s apart, none during a boss). Four times the health, 1.3 times the damage, a name, a glow and a health bar; four times the experience and coins, and they count as six extra kills towards the next gear.
 - `ZONE` says which affixes live where and what they are called there; `AFF` holds colour and explanation. Late in a run a monster can have two. A new affix needs a line in `AFF`, a place in `ZONE` and its effect in `step`, `hit`, `deny`, `take` or `died`.
 - Hits that poison, freeze or drain do nothing when the right prayer is on; everything else shows a red circle first. Test: `tests/elite.py`.
+
+## Own music
+- `sounds/music.html` is the music maker, the second tab of the recorder. `song.js` is everything without the page (what a song is, instruments, `SONG.render` for the loop, `SONG.start` for a random start), `music.js` the page, `style.css` belongs to both pages.
+- Songs are in IndexedDB `oss-music`: `songs`, `takes` (recordings on top) and `play` (what the game plays, one per mood). In the game `Loop` in `music.js` plays them through Web Audio without a seam; `ownMusic()` reads them, again after a message on the channel `oss-sounds`.
+- Moods are the keys of `TRACKS` in `game/src/music.js`; `MOODS` in `sounds/music.js` has the same keys.
+- To give a song to everyone: take `song.wav` out of the owner's song file, put it in `sounds/pack/` (an mp3 is smaller but leaves a seam) and add `"music": {"drive": {"file": "name.wav"}}` to `pack.json`.
+- A recording is shifted by the delay the browser reports plus 20 ms; "Timing" corrects the rest.
+- Test: `python3 tests/music.py page` and `python3 tests/music.py game`.
+- This version is not in the artifact, so its size check is 17 MiB.

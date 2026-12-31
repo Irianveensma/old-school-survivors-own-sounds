@@ -11,4 +11,4 @@ h=open('game/page.html').read()
 for k,v in (('__P12__',b('p12.woff2')),('__B12__',b('b12.woff2')),('__Q8__',b('q8.woff2')),('__DATA__','\n'.join(D)),('__JS__',open('work/game.js').read().replace('</script','<\\/script'))):h=h.replace(k,v)
 open('out/Old-School-Survivors.html','w').write(h);print(len(h)/1e6,'MB')
 
-assert len(h.encode())<15.98*2**20;os.makedirs('out/web',exist_ok=True);import shutil;[shutil.copytree(m,d+m,dirs_exist_ok=True) for d in('out/','out/web/') for m in('music','voices','sounds')];[shutil.copy(A+f,d+'sounds/') for d in('out/','out/web/') for f in('sounds.bin.gz','sounds.json','p12.woff2','b12.woff2','q8.woff2')];open('out/web/index.html','w').write(h)
+assert len(h.encode())<17*2**20;os.makedirs('out/web',exist_ok=True);import shutil;[shutil.copytree(m,d+m,dirs_exist_ok=True) for d in('out/','out/web/') for m in('music','voices','sounds')];[shutil.copy(A+f,d+'sounds/') for d in('out/','out/web/') for f in('sounds.bin.gz','sounds.json','p12.woff2','b12.woff2','q8.woff2')];open('out/web/index.html','w').write(h)
