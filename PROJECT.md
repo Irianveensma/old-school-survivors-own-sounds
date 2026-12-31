@@ -1,5 +1,7 @@
 # Old School Survivors: project notes
 
+This is the separate version with the sound recorder. The main game must not get the recorder (owner, 2026-12-31). Both play links share one address, so they share saves and recordings in the browser: never change the save format here.
+
 Private fan-made single-player game in the style of Old School RuneScape: third-person camera like Risk of Rain 2, hordes and auto-attack like Vampire Survivors. three.js, one HTML file. Not monetised, personal use. Models and maps are Jagex's.
 
 ## Rules
