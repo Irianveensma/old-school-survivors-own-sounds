@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Music Maker, Old School Survivors</title><meta name="theme-color" content="#221b14"><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Music Maker</h1><nav class="tabs" aria-label="Pages"><a href="./">Sounds</a><a href="music.html" aria-current="page">Music</a></nav><button id="save">Save song file</button><label class="file">Open song file<input id="open" type="file" accept=".zip,application/zip"></label><a href="../">Back to the game</a></header>
+<div id="song">
+<section class="stone"><div class="row"><label for="pick">Song</label><select id="pick"></select><input id="name" type="text" maxlength="40" aria-label="Name of the song"><button id="new">New song</button><button id="kill">Delete song</button></div>
+ <h3 style="margin-top:12px">Make a start for me</h3><div class="row" id="starts" style="margin-top:6px"></div></section>
+<section class="stone" id="bar"><div class="row"><button id="go">Play</button><button id="mode" aria-pressed="false"></button><button id="over">Record</button><button id="undo">Undo</button></div></section>
+<section class="stone"><h3>Which bar are you making?</h3><div class="letters" id="parts"></div><div class="row"><button id="copy">Copy this bar to the next empty one</button><button id="wipe">Empty this bar</button></div>
+ <h3 style="margin-top:14px">Order of the song <span class="dim" id="len"></span></h3><div class="letters" id="order"></div><div class="row"><button id="add"></button><button id="left">Move left</button><button id="right">Move right</button><button id="cut">Take out</button></div></section>
+<div id="tracks" style="display:grid;gap:14px;grid-template-columns:minmax(0,1fr)"></div>
+<section class="stone"><h3>Your recordings</h3><p id="none">Press "Record" to sing, hum or play along. You hear four counts first. Use headphones, or the music ends up in your recording too.</p><div class="row" id="fromrow"><label for="from">Record from bar</label><select id="from"></select></div><div id="takes"></div></section>
+<section class="stone"><h3>Speed and mood</h3><div class="set" id="knobs"></div></section>
+<section class="stone"><h3>Play it in the game</h3><p>Pick where the game plays this song instead of its own music.</p><div id="uses"></div></section>
+</div>
+<p id="msg" role="status"></p>
+<footer><details><summary>How does it work?</summary><p>Tap a square to put down a note, tap it again to take it away. Drag to the right for a longer note. Make up to eight bars, A to H, and put them in any order. Songs are saved by themselves in this browser. To use one on another device, press "Save song file" and open that file there. To let everyone who plays hear it, send that file to whoever updates the game.</p></details>
+<details><summary>Privacy</summary><p>The microphone is only on while you record. Songs and recordings stay in this browser and are not sent anywhere. Clearing the browser's data for this site also deletes them, so save a song file now and then.</p></details>
+<details><summary>Terms</summary><p>This is a free fan project for personal use, made as is and without any guarantee. Only use recordings that you made yourself or are allowed to use.</p></details></footer>
+<script src="fx.js"></script><script src="song.js"></script><script src="music.js"></script></body></html>
