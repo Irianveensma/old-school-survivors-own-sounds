@@ -2,6 +2,8 @@
 
 This is the separate version with the sound recorder. The main game must not get the recorder (owner, 2026-12-31). Both play links share one address, so they share saves and recordings in the browser: never change the save format here.
 
+To bring in news from the main game: merge its main here. Its commit 8e3d01b (recorder removed) is already merged as skipped, so the recorder stays. Conflicts are the lines with `cue(`: keep both sides.
+
 Private fan-made single-player game in the style of Old School RuneScape: third-person camera like Risk of Rain 2, hordes and auto-attack like Vampire Survivors. three.js, one HTML file. Not monetised, personal use. Models and maps are Jagex's.
 
 ## Rules
@@ -159,3 +161,8 @@ Random event lines are recordings: change a line in game.js or data.js, then als
 - Own sounds come from `sounds/pack/pack.json` (for everyone) and then IndexedDB `oss-sounds` (this browser), which wins. An open game reloads them through the BroadcastChannel `oss-sounds`.
 - To give a sound pack from the owner to everyone: unzip it, copy `pack.json` and the `.wav` files to `sounds/pack/`, leave `raw/` and `edits` out.
 - Test: `python3 tests/sounds.py` (imitated microphone, all effects, a pack, and the game playing the result).
+
+## Semi-elites
+- `elite.js`: `director` hands each normal spawn to `EL.make`, which turns a few into semi-elites (2 to 4 alive, 5 to 9 s apart, none during a boss). Four times the health, 1.3 times the damage, a name, a glow and a health bar; four times the experience and coins, and they count as six extra kills towards the next gear.
+- `ZONE` says which affixes live where and what they are called there; `AFF` holds colour and explanation. Late in a run a monster can have two. A new affix needs a line in `AFF`, a place in `ZONE` and its effect in `step`, `hit`, `deny`, `take` or `died`.
+- Hits that poison, freeze or drain do nothing when the right prayer is on; everything else shows a red circle first. Test: `tests/elite.py`.
